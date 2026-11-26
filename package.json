@@ -1,0 +1,192 @@
+{
+  "name": "edit3",
+  "displayName": "Edit3",
+  "description": "Keep each component in one file, but edit its template or JSX and its styles in their own tabs, with full language support in each.",
+  "version": "0.3.0",
+  "publisher": "ccsiii",
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#F4F5F7",
+    "theme": "light"
+  },
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Formatters",
+    "Other"
+  ],
+  "keywords": [
+    "angular",
+    "react",
+    "inline template",
+    "styled-components",
+    "emotion",
+    "jsx",
+    "tsx",
+    "component",
+    "single file component",
+    "split editor"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished",
+    "onLanguage:typescript",
+    "onLanguage:typescriptreact",
+    "onLanguage:javascriptreact",
+    "onFileSystem:edit3"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "edit3.openAll",
+        "title": "Open Component in Tabs",
+        "category": "Edit3",
+        "icon": "$(split-horizontal)"
+      },
+      {
+        "command": "edit3.openTemplate",
+        "title": "Open Template / Markup",
+        "category": "Edit3"
+      },
+      {
+        "command": "edit3.openStyles",
+        "title": "Open Styles",
+        "category": "Edit3"
+      },
+      {
+        "command": "edit3.openSource",
+        "title": "Go to Component Source",
+        "category": "Edit3",
+        "icon": "$(go-to-file)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "edit3.openAll",
+          "when": "resourceScheme == file && edit3.activeIsComponent",
+          "group": "navigation"
+        },
+        {
+          "command": "edit3.openSource",
+          "when": "resourceScheme == edit3",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "edit3.openAll",
+          "when": "(resourceLangId == typescript || resourceLangId == typescriptreact || resourceLangId == javascriptreact) || resourceScheme == edit3"
+        },
+        {
+          "command": "edit3.openTemplate",
+          "when": "(resourceLangId == typescript || resourceLangId == typescriptreact || resourceLangId == javascriptreact) || resourceScheme == edit3"
+        },
+        {
+          "command": "edit3.openStyles",
+          "when": "(resourceLangId == typescript || resourceLangId == typescriptreact || resourceLangId == javascriptreact) || resourceScheme == edit3"
+        },
+        {
+          "command": "edit3.openSource",
+          "when": "resourceScheme == edit3"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "edit3.openAll",
+        "key": "ctrl+alt+o",
+        "mac": "cmd+alt+o",
+        "when": "editorTextFocus && (resourceLangId == typescript || resourceLangId == typescriptreact || resourceLangId == javascriptreact)"
+      },
+      {
+        "command": "edit3.openSource",
+        "key": "ctrl+alt+o",
+        "mac": "cmd+alt+o",
+        "when": "editorTextFocus && resourceScheme == edit3"
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "edit3.parts",
+          "name": "Component Parts",
+          "icon": "$(symbol-class)"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "edit3.parts",
+        "contents": "Open an Angular component with an inline template or styles, or a React component file, to see its parts here."
+      }
+    ],
+    "configuration": {
+      "title": "Edit3",
+      "properties": {
+        "edit3.autoOpen": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Open the template or JSX and the styles tabs automatically next to a component's source file, and close them again (if they have no unsaved changes) when the source tab closes."
+        },
+        "edit3.styleLanguage": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "css",
+            "scss",
+            "sass",
+            "less"
+          ],
+          "default": "auto",
+          "markdownDescription": "Language of Angular inline `styles`. `auto` reads `inlineStyleLanguage` from the nearest `angular.json` or `project.json`, falling back to CSS. React styled blocks always open as SCSS."
+        },
+        "edit3.codeLens": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show Open in tabs / Template / Markup / Styles links above each component."
+        },
+        "edit3.forwardLanguageFeatures": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Ask the providers of the source file (the Angular Language Service, TypeScript) for completions, hovers, navigation, quick fixes and errors inside the template and JSX tabs."
+        },
+        "edit3.saveTabsWithSource": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "When the source file is saved, also mark its open tabs as saved. Without this they keep showing as modified even though their content is on disk."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "compile-tests": "tsc -p .",
+    "test:unit": "npm run compile-tests && mocha --ui tdd \"out/test/unit/**/*.test.js\"",
+    "test:integration": "npm run build && npm run compile-tests && vscode-test",
+    "test": "npm run test:unit && npm run test:integration",
+    "package": "npm run build -- --production && vsce package --no-dependencies",
+    "vscode:prepublish": "npm run build -- --production"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^22.20.7",
+    "@types/vscode": "~1.90.0",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.1.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "mocha": "^12.0.3",
+    "typescript": "~6.0.3"
+  }
+}
