@@ -73,7 +73,7 @@ async function insert(document: vscode.TextDocument, position: vscode.Position, 
 
 suite('Edit3', () => {
   suiteSetup(async () => {
-    const extension = vscode.extensions.getExtension<Api>('ccsiii.edit3');
+    const extension = vscode.extensions.getExtension<Api>('CharlesSimpsonIII.edit3');
     assert.ok(extension, 'extension not found');
     api = await extension.activate();
   });

@@ -3,13 +3,21 @@
   "displayName": "Edit3",
   "description": "Keep each component in one file, but edit its template or JSX and its styles in their own tabs, with full language support in each.",
   "version": "0.3.0",
-  "publisher": "ccsiii",
+  "publisher": "CharlesSimpsonIII",
   "icon": "images/icon.png",
   "galleryBanner": {
     "color": "#F4F5F7",
     "theme": "light"
   },
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ccsimpson3/EDIT3.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ccsimpson3/EDIT3/issues"
+  },
+  "homepage": "https://github.com/ccsimpson3/EDIT3#readme",
   "engines": {
     "vscode": "^1.90.0"
   },

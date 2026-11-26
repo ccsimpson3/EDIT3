@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="images/logo.svg" alt="Edit3 logo" width="128">
+  <img src="images/icon.png" alt="Edit3 logo" width="128">
 </p>
 
 <h1 align="center">Edit3</h1>
